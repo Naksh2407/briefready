@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefReady — vague request in, clear brief out</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>BriefReady</h1><p>Paste a vague client request. Get what is confirmed, what is unclear, what is missing — with the client's own words as evidence.</p></header>
+<main>
+<section class="card"><label for="req">Client request</label>
+<textarea id="req" rows="6" placeholder="e.g. I need a modern website for my shop, quickly."></textarea>
+<button id="go">Analyse request</button><p id="err" class="err"></p></section>
+<section id="result" hidden>
+ <div class="card score"><div><span id="scoreNum">–</span><small>/100 Brief Readiness</small></div>
+ <ul id="breakdown"></ul></div>
+ <div class="cols">
+  <div class="card"><h2 class="c">Confirmed</h2><ul id="confirmed"></ul></div>
+  <div class="card"><h2 class="u">Unclear</h2><ul id="unclear"></ul></div>
+  <div class="card"><h2 class="m">Missing</h2><ul id="missing"></ul></div>
+ </div>
+ <div class="card"><h2>Editable brief &amp; deliverables checklist</h2>
+ <textarea id="brief" rows="10"></textarea>
+ <button id="copyBrief">Copy brief</button></div>
+ <div class="card"><h2>Questions to send the client</h2>
+ <ol id="questions"></ol><button id="copyQ">Copy questions</button></div>
+</section></main>
+<script src="/static/app.js"></script></body></html>
