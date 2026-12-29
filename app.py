@@ -60,14 +60,26 @@ def score(items):
     return sum(v["points"] for v in breakdown.values()), breakdown
 
 def extract(text):
+    import time
     from google import genai
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    resp = client.models.generate_content(
-        model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-        contents=PROMPT.format(text=text),
-        config={"response_mime_type": "application/json",
-                "response_schema": Extraction})
-    return Extraction.model_validate_json(resp.text).items
+    models = [os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+              "gemini-3.1-flash-lite"]
+    last = None
+    for model in models:
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(
+                    model=model, contents=PROMPT.format(text=text),
+                    config={"response_mime_type": "application/json",
+                            "response_schema": Extraction})
+                return Extraction.model_validate_json(resp.text).items
+            except Exception as e:
+                last = e
+                if "503" not in str(e) and "429" not in str(e):
+                    raise
+                time.sleep(2 * (attempt + 1))
+    raise last
 
 @app.get("/")
 def home(): return render_template("index.html")
