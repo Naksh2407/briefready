@@ -5,7 +5,12 @@ $("go").onclick=async()=>{
   const r=await fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({text:$("req").value})});
   const d=await r.json(); if(!r.ok) throw new Error(d.error||"Something went wrong");
-  $("result").hidden=false; $("scoreNum").textContent=d.score;
+  $("result").hidden=false;
+  const ring=$("ring"); ring.style.setProperty("--p",0);
+  requestAnimationFrame(()=>ring.style.setProperty("--p",d.score));
+  const t0=performance.now(); (function tick(t){const k=Math.min(1,(t-t0)/900);
+    $("scoreNum").textContent=Math.round(d.score*(1-Math.pow(1-k,3)));
+    if(k<1)requestAnimationFrame(tick)})(t0);
   $("breakdown").innerHTML=Object.values(d.breakdown)
     .map(b=>`<li>${b.name}: <b>${b.points}/${b.max}</b></li>`).join("");
   for(const [label,id] of [["Confirmed","confirmed"],["Unclear","unclear"],["Missing","missing"]]){
