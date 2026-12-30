@@ -33,6 +33,7 @@ Rules:
 - Cover every area at least once; use Missing when an area is absent.
 - For Unclear/Missing, write one short client question and priority 1 (blocks quoting/starting), 2, or 3.
 - Keep points short and factual.
+- If two stated requirements conflict (e.g. "one page only" plus extra sections), add an Unclear item naming the conflict, quoting both phrases, with a priority-1 question asking which is correct.
 Request:
 \"\"\"{text}\"\"\""""
 
