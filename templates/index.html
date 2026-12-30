@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BriefReady — vague request in, clear brief out</title>
-<link rel="stylesheet" href="/static/style.css"></head><body>
+<link rel="stylesheet" href="/static/style.css"></head><body><div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <header><h1>BriefReady</h1><p>Paste a vague client request. Get what is confirmed, what is unclear, what is missing — with the client's own words as evidence.</p></header>
 <main>
 <section class="card"><label for="req">Client request</label>
 <textarea id="req" rows="6" placeholder="e.g. I need a modern website for my shop, quickly."></textarea>
 <button id="go">Analyse request</button><p id="err" class="err"></p></section>
 <section id="result" hidden>
- <div class="card score"><div><span id="scoreNum">–</span><small>/100 Brief Readiness</small></div>
+ <div class="card score"><div class="ring" id="ring"><div><div><span id="scoreNum">–</span><br><small>/100 Brief Readiness</small></div></div></div>
  <ul id="breakdown"></ul></div>
  <div class="cols">
   <div class="card"><h2 class="c">Confirmed</h2><ul id="confirmed"></ul></div>
